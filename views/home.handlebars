@@ -1,0 +1,156 @@
+<section class="hero">
+  <p class="eyebrow">NYC parking ticket data</p>
+  <h1>Look up a license plate</h1>
+  <p class="lede">
+    Enter a plate number to total fines, payments, interest, balances due, and yearly breakdowns
+    from NYC Open Data parking ticket records.
+  </p>
+
+  <form class="lookup-form" action="/lookup" method="get">
+    <label for="plate">License plate</label>
+    <div class="lookup-row">
+      <input
+        id="plate"
+        name="plate"
+        type="text"
+        value="{{plate}}"
+        placeholder="Example: P91HUV"
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Search</button>
+    </div>
+  </form>
+</section>
+
+{{#if error}}
+  <section class="alert alert-error">
+    {{error}}
+  </section>
+{{/if}}
+
+{{#if noResults}}
+  <section class="alert">
+    No ticket records were found for plate <strong>{{plate}}</strong>.
+  </section>
+{{/if}}
+
+{{#if summary}}
+  <section class="results">
+    <div class="section-heading">
+      <p class="eyebrow">Results for</p>
+      <h2>{{plate}}</h2>
+      <p>{{summary.ticketCount}} ticket records found</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <span>Total fined</span>
+        <strong>{{formatCurrency summary.totals.fineAmount}}</strong>
+      </article>
+      <article class="card">
+        <span>Total paid</span>
+        <strong>{{formatCurrency summary.totals.paymentAmount}}</strong>
+      </article>
+      <article class="card">
+        <span>Total interest</span>
+        <strong>{{formatCurrency summary.totals.interestAmount}}</strong>
+      </article>
+      <article class="card">
+        <span>Amount due</span>
+        <strong>{{formatCurrency summary.totals.amountDue}}</strong>
+      </article>
+    </div>
+
+    <div class="cards secondary">
+      <article class="card">
+        <span>Penalties</span>
+        <strong>{{formatCurrency summary.totals.penaltyAmount}}</strong>
+      </article>
+      <article class="card">
+        <span>Reductions</span>
+        <strong>{{formatCurrency summary.totals.reductionAmount}}</strong>
+      </article>
+    </div>
+
+    <div class="ticket-range">
+      <article>
+        <h3>First ticket</h3>
+        {{#if summary.firstTicket}}
+          <dl>
+            <dt>Date</dt>
+            <dd>{{summary.firstTicket.issueDate}}</dd>
+            <dt>Violation</dt>
+            <dd>{{summary.firstTicket.violation}}</dd>
+            <dt>Summons</dt>
+            <dd>{{summary.firstTicket.summonsNumber}}</dd>
+            <dt>Fine</dt>
+            <dd>{{formatCurrency summary.firstTicket.fineAmount}}</dd>
+          </dl>
+        {{/if}}
+      </article>
+
+      <article>
+        <h3>Last ticket</h3>
+        {{#if summary.lastTicket}}
+          <dl>
+            <dt>Date</dt>
+            <dd>{{summary.lastTicket.issueDate}}</dd>
+            <dt>Violation</dt>
+            <dd>{{summary.lastTicket.violation}}</dd>
+            <dt>Summons</dt>
+            <dd>{{summary.lastTicket.summonsNumber}}</dd>
+            <dt>Due</dt>
+            <dd>{{formatCurrency summary.lastTicket.amountDue}}</dd>
+          </dl>
+        {{/if}}
+      </article>
+    </div>
+
+    <div class="breakdowns">
+      <section>
+        <h3>Payment breakdown by year</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Tickets</th>
+              <th>Paid</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each summary.paymentBreakdownByYear}}
+              <tr>
+                <td>{{year}}</td>
+                <td>{{ticketCount}}</td>
+                <td>{{formatCurrency paymentAmount}}</td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3>Fine breakdown by year</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Tickets</th>
+              <th>Fined</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each summary.fineBreakdownByYear}}
+              <tr>
+                <td>{{year}}</td>
+                <td>{{ticketCount}}</td>
+                <td>{{formatCurrency fineAmount}}</td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </section>
+{{/if}}
