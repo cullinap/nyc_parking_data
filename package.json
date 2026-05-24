@@ -1,0 +1,27 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "NYC parking ticket lookup web app",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cullinap/nyc_parking_data.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cullinap/nyc_parking_data/issues"
+  },
+  "homepage": "https://github.com/cullinap/nyc_parking_data#readme",
+  "dependencies": {
+    "axios": "^1.16.1",
+    "express": "^5.2.1",
+    "express-handlebars": "^9.0.1"
+  }
+}
